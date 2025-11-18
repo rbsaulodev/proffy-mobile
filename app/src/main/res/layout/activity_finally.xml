@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/another_purple"
+    tools:context="com.rafael.proffy.ui.FinallyActivity">
+
+    <ImageView
+        android:id="@+id/background_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/background_form_finally"
+        android:contentDescription="Fundo decorativo da tela de conclusão"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/finally_icon"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:src="@drawable/done"
+        android:contentDescription="Ícone de sucesso, um checkmark verde"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintBottom_toTopOf="@+id/finally_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginBottom="32dp"/>
+
+    <TextView
+        android:id="@+id/finally_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:fontFamily="@font/archivo_bold"
+        android:gravity="center"
+        android:textColor="@android:color/white"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/finally_subtitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/finally_icon"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        tools:text="Cadastro concluído!" />
+
+    <TextView
+        android:id="@+id/finally_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textColor="@color/text_in_purple_base"
+        app:layout_constraintBottom_toTopOf="@+id/finally_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/finally_title"
+        android:paddingStart="48dp"
+        android:paddingEnd="48dp"
+        android:lineSpacingExtra="4dp"
+        android:maxLines="4"
+        tools:text="Agora você faz parte da plataforma da Proffy." />
+
+    <Button
+        android:id="@+id/finally_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="32dp"
+
+        app:cornerRadius="8dp"
+        android:backgroundTint="@color/green"
+        android:fontFamily="@font/archivo_semi_bold"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+
+        android:textColor="@color/shape_01_white"
+
+        android:textSize="16sp"
+        android:paddingVertical="15dp"
+
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:text="Fazer login" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

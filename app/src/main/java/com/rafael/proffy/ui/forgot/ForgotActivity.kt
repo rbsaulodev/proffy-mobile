@@ -12,6 +12,8 @@ import androidx.core.widget.addTextChangedListener
 import com.rafael.proffy.R
 import com.rafael.proffy.databinding.ActivityForgotBinding
 
+import com.rafael.proffy.ui.FinallyActivity
+
 class ForgotActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityForgotBinding
@@ -31,7 +33,6 @@ class ForgotActivity : AppCompatActivity() {
             insets
         }
 
-        // Definir as cores do botão para os estados
         val enabledButtonColor = ContextCompat.getColor(this, R.color.green)
         val disabledButtonColor = ContextCompat.getColor(this, R.color.shape_disable)
 
@@ -49,6 +50,13 @@ class ForgotActivity : AppCompatActivity() {
 
             setButtonState(isValidEmail, enabledButtonColor, disabledButtonColor)
         }
+
+        buttonSendEmail.setOnClickListener {
+            val email = editTextEmail.text?.toString()?.trim() ?: ""
+            if (isValidEmail(email)) {
+                goToForgotPasswordSuccessScreen()
+            }
+        }
     }
 
     private fun goBack() {
@@ -57,6 +65,16 @@ class ForgotActivity : AppCompatActivity() {
 
     private fun isValidEmail(email: String): Boolean {
         return email.isNotEmpty() && Patterns.EMAIL_ADDRESS.matcher(email).matches()
+    }
+
+    private fun goToForgotPasswordSuccessScreen() {
+        val title = "Redefinição enviada!"
+        val subtitle = "Boa, agora é só checar o e-mail que foi enviado para você redefinir sua senha e aproveitar os estudos."
+        val buttonText = "Voltar ao login"
+
+        val intent = FinallyActivity.newIntent(this, title, subtitle, buttonText)
+        startActivity(intent)
+        finish()
     }
 
     private fun setButtonState(enabled: Boolean, enabledColor: Int, disabledColor: Int) {
@@ -75,15 +93,3 @@ class ForgotActivity : AppCompatActivity() {
         buttonSendEmail.setTextColor(textColor)
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-

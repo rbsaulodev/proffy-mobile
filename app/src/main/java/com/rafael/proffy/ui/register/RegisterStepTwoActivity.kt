@@ -14,7 +14,7 @@ import androidx.core.widget.doOnTextChanged
 import com.google.android.material.textfield.TextInputEditText
 import com.rafael.proffy.R
 import com.rafael.proffy.databinding.ActivityRegisterStepTwoBinding
-import com.rafael.proffy.ui.login.LoginActivity
+import com.rafael.proffy.ui.FinallyActivity
 
 class RegisterStepTwoActivity : AppCompatActivity() {
 
@@ -95,10 +95,18 @@ class RegisterStepTwoActivity : AppCompatActivity() {
         }
 
         if (isValid) {
-            finish()
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
+            goToRegistrationSuccessScreen()
         }
+    }
+
+    private fun goToRegistrationSuccessScreen() {
+        val title = "Cadastro concluído!"
+        val subtitle = "Agora você faz parte da plataforma da Proffy"
+        val buttonText = "Fazer login"
+
+        val intent = FinallyActivity.newIntent(this, title, subtitle, buttonText)
+        startActivity(intent)
+        finish()
     }
 
     private fun isValidEmail(email: String): Boolean {
@@ -123,8 +131,3 @@ class RegisterStepTwoActivity : AppCompatActivity() {
         binding.buttonNext.setTextColor(textColor)
     }
 }
-
-
-
-
-
